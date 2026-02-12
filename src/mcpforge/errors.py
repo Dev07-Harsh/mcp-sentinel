@@ -5,6 +5,8 @@ Every exception carries context answering: what happened, why, and what to do.
 
 from __future__ import annotations
 
+from typing import Any
+
 
 class MCPForgeError(Exception):
     """Base for all MCPForge errors."""
@@ -47,7 +49,7 @@ class ServerCrashError(MCPConnectionError):
         self,
         command: str,
         tool_name: str | None = None,
-        last_input: dict | None = None,
+        last_input: dict[str, Any] | None = None,
     ) -> None:
         self.command = command
         self.tool_name = tool_name

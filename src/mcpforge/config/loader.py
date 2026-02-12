@@ -150,11 +150,12 @@ def _load_toml(path: Path) -> dict[str, Any]:
     try:
         import tomllib
     except ModuleNotFoundError:
-        import tomli as tomllib  # type: ignore[no-redef]
+        import tomli as tomllib
 
     try:
         with path.open("rb") as f:
-            return tomllib.load(f)
+            data: dict[str, Any] = tomllib.load(f)
+            return data
     except Exception as exc:
         raise ConfigError(
             f"Cannot parse config file '{path}': {exc}\nFix: Ensure the file is valid TOML."

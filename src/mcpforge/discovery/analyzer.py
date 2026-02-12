@@ -44,7 +44,7 @@ class ToolAnalyzer:
         logger.info("Successfully parsed %d tool(s)", len(tools))
         return tools
 
-    async def _list_all_tools(self, session: ClientSession) -> list:
+    async def _list_all_tools(self, session: ClientSession) -> list[Any]:
         """Fetch all tools, handling pagination if present."""
         all_tools = []
         cursor = None

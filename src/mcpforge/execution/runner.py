@@ -37,7 +37,7 @@ from mcpforge.execution.executor import TestExecutor
 from mcpforge.generation.fuzz_gen import FuzzTestGenerator
 from mcpforge.generation.schema_gen import SchemaTestGenerator
 from mcpforge.logging.call_logger import CallLogger
-from mcpforge.models.enums import FailureCategory, TestMode, TestStatus
+from mcpforge.models.enums import FailureCategory, Severity, TestMode, TestStatus
 from mcpforge.models.report import ModeSummary, Summary, TestReport, ToolReport
 from mcpforge.models.test_result import CheckResult, TestResult, ToolCallLog
 
@@ -175,11 +175,13 @@ class TestRunner:
 
                         try:
                             tasks = [_run_one(case) for case in batch]
-                            results = await asyncio.gather(*tasks, return_exceptions=True)
+                            raw_results = await asyncio.gather(*tasks, return_exceptions=True)
 
-                            for i, result in enumerate(results):
-                                if isinstance(result, Exception):
-                                    result = _make_crash_result(batch[i], str(result))
+                            for i, raw in enumerate(raw_results):
+                                if isinstance(raw, BaseException):
+                                    result = _make_crash_result(batch[i], str(raw))
+                                else:
+                                    result = raw
                                 all_results.append(result)
                                 if result.status == TestStatus.PASSED:
                                     passed += 1
@@ -340,7 +342,7 @@ def _make_crash_result(case: TestCase, error_msg: str) -> TestResult:
                 check_name="server_alive",
                 passed=False,
                 message=f"Server crashed before test could execute: {error_msg}",
-                severity="critical",
+                severity=Severity.CRITICAL,
             )
         ],
         failure_category=FailureCategory.CRASH,
@@ -397,7 +399,7 @@ def _build_report(
     tools: list[ToolInfo],
     config: MCPForgeConfig,
     server_info: dict[str, Any],
-    call_logs: list,
+    call_logs: list[ToolCallLog],
     duration: float,
     total_tools_on_server: int,
 ) -> TestReport:

@@ -16,8 +16,11 @@ from mcpforge.reporting.junit_reporter import JunitReporter
 from mcpforge.reporting.terminal import TerminalReporter
 
 if TYPE_CHECKING:
+    from pathlib import Path
+
     from mcpforge.config.models import MCPForgeConfig
     from mcpforge.models.report import TestReport
+    from mcpforge.reporting.base import BaseReporter
 
 logger = logging.getLogger(__name__)
 
@@ -51,7 +54,7 @@ def render_reports(report: TestReport, config: MCPForgeConfig) -> None:
             console.print(f"  [dim]{path}[/dim]")
 
 
-def _get_reporter(fmt: str, config: MCPForgeConfig):
+def _get_reporter(fmt: str, config: MCPForgeConfig) -> BaseReporter | _NullReporter:
     """Get the appropriate reporter for the format string."""
     match fmt.lower():
         case "terminal":
@@ -73,5 +76,5 @@ def _get_reporter(fmt: str, config: MCPForgeConfig):
 class _NullReporter:
     """Placeholder for unknown formats — does nothing."""
 
-    def render(self, report: TestReport, output_dir) -> None:
+    def render(self, report: TestReport, output_dir: Path) -> None:
         return None

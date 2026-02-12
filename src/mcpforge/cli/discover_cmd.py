@@ -102,7 +102,7 @@ def discover(
     output.print(f"\n[bold]{len(tools)} tool(s) discovered.[/bold]")
 
 
-async def _discover_tools(server_config: ServerConfig) -> list:
+async def _discover_tools(server_config: ServerConfig) -> list[ToolInfo]:
     """Connect to server and discover tools."""
 
     analyzer = ToolAnalyzer()

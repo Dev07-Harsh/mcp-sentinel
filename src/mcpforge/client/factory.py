@@ -18,6 +18,7 @@ from mcpforge.errors import ConfigError
 
 if TYPE_CHECKING:
     from collections.abc import AsyncIterator
+    from typing import Any
 
     from mcpforge.config.models import ServerConfig
 
@@ -25,7 +26,7 @@ logger = logging.getLogger(__name__)
 
 
 @asynccontextmanager
-async def create_transport(config: ServerConfig) -> AsyncIterator[tuple]:
+async def create_transport(config: ServerConfig) -> AsyncIterator[tuple[Any, Any]]:
     """Create an MCP transport connection from server config.
 
     Args:

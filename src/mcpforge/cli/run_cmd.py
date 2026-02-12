@@ -126,6 +126,8 @@ def run(
     if transport_was_auto:
         transport = _detect_transport(server_command)
 
+    assert transport is not None  # always set after auto-detection
+
     if not quiet:
         _print_banner(
             server_command=server_command,

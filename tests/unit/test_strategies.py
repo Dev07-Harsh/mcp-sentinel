@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from mcpforge.discovery.models import ParamInfo
-from mcpforge.generation.strategies import ValueGenerator
+from mcpsentinel.discovery.models import ParamInfo
+from mcpsentinel.generation.strategies import ValueGenerator
 
 
 @pytest.fixture()

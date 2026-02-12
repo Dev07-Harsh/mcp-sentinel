@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from mcpforge.cli.app import _is_default_invocation
+from mcpsentinel.cli.app import _is_default_invocation
 
 
 class TestIsDefaultInvocation:

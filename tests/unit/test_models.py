@@ -5,14 +5,14 @@ from __future__ import annotations
 import pytest
 from pydantic import ValidationError
 
-from mcpforge.models.enums import (
+from mcpsentinel.models.enums import (
     ExitCode,
     Severity,
     TestMode,
     TestStatus,
 )
-from mcpforge.models.test_case import TestCase
-from mcpforge.models.test_result import CheckResult, TestResult, ToolCallLog
+from mcpsentinel.models.test_case import TestCase
+from mcpsentinel.models.test_result import CheckResult, TestResult, ToolCallLog
 
 
 class TestEnums:

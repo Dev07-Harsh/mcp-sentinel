@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from mcpforge.evaluation.schema_checker import SchemaChecker
-from mcpforge.models.enums import FailureCategory, TestMode, TestStatus
-from mcpforge.models.test_case import TestCase
-from mcpforge.models.test_result import TestResult, ToolCallLog
+from mcpsentinel.evaluation.schema_checker import SchemaChecker
+from mcpsentinel.models.enums import FailureCategory, TestMode, TestStatus
+from mcpsentinel.models.test_case import TestCase
+from mcpsentinel.models.test_result import TestResult, ToolCallLog
 
 
 def _make_result(

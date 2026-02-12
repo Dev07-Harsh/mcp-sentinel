@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from mcpforge.evaluation.fuzz_checker import FuzzChecker
-from mcpforge.models.enums import TestMode, TestStatus
-from mcpforge.models.test_case import TestCase
-from mcpforge.models.test_result import TestResult, ToolCallLog
+from mcpsentinel.evaluation.fuzz_checker import FuzzChecker
+from mcpsentinel.models.enums import TestMode, TestStatus
+from mcpsentinel.models.test_case import TestCase
+from mcpsentinel.models.test_result import TestResult, ToolCallLog
 
 
 def _make_fuzz_result(

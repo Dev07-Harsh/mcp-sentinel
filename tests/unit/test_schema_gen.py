@@ -4,11 +4,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from mcpforge.generation.schema_gen import SchemaTestGenerator
-from mcpforge.models.enums import TestMode
+from mcpsentinel.generation.schema_gen import SchemaTestGenerator
+from mcpsentinel.models.enums import TestMode
 
 if TYPE_CHECKING:
-    from mcpforge.discovery.models import ToolInfo
+    from mcpsentinel.discovery.models import ToolInfo
 
 
 class TestSchemaTestGenerator:

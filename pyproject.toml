@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "mcpforge"
+name = "mcp-sentinel"
 version = "0.1.0"
 description = "Automated testing framework for MCP (Model Context Protocol) servers"
 readme = "README.md"
@@ -46,15 +46,15 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/Dev07-Harsh/MCP-FORGE"
-Repository = "https://github.com/Dev07-Harsh/MCP-FORGE"
-Issues = "https://github.com/Dev07-Harsh/MCP-FORGE/issues"
+Homepage = "https://github.com/Dev07-Harsh/mcp-sentinel"
+Repository = "https://github.com/Dev07-Harsh/mcp-sentinel"
+Issues = "https://github.com/Dev07-Harsh/mcp-sentinel/issues"
 
 [project.scripts]
-mcpforge = "mcpforge.cli.app:cli"
+mcpsentinel = "mcpsentinel.cli.app:cli"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/mcpforge"]
+packages = ["src/mcpsentinel"]
 
 # ── Ruff ─────────────────────────────────────────────────────────────────────
 
@@ -86,10 +86,10 @@ ignore = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"src/mcpforge/models/*.py" = ["TC001"]
+"src/mcpsentinel/models/*.py" = ["TC001"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["mcpforge"]
+known-first-party = ["mcpsentinel"]
 
 [tool.ruff.format]
 quote-style = "double"
@@ -124,7 +124,7 @@ markers = [
 # ── Coverage ─────────────────────────────────────────────────────────────────
 
 [tool.coverage.run]
-source = ["mcpforge"]
+source = ["mcpsentinel"]
 branch = true
 
 [tool.coverage.report]

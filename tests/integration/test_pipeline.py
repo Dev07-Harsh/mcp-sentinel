@@ -1,4 +1,4 @@
-"""Integration tests — run the full MCPForge pipeline against a real MCP server.
+"""Integration tests — run the full MCPSentinel pipeline against a real MCP server.
 
 These tests use the sample FastMCP server from tests/fixtures/sample_server.py.
 Mark with @pytest.mark.integration so they can be skipped on CI without fastmcp.
@@ -11,9 +11,9 @@ from pathlib import Path
 
 import pytest
 
-from mcpforge.config.loader import load_config
-from mcpforge.execution.runner import TestRunner
-from mcpforge.models.enums import TestMode, TestStatus
+from mcpsentinel.config.loader import load_config
+from mcpsentinel.execution.runner import TestRunner
+from mcpsentinel.models.enums import TestMode, TestStatus
 
 SAMPLE_SERVER = str(Path(__file__).parent.parent / "fixtures" / "sample_server.py")
 
@@ -22,7 +22,7 @@ def _make_config(
     modes: list[TestMode] | None = None,
     tools_pattern: str | None = None,
     timeout: int = 30,
-) -> MCPForgeConfig:  # noqa: F821
+) -> MCPSentinelConfig:  # noqa: F821
     """Build a config targeting the sample server."""
     return load_config(
         server_command=f"{sys.executable} {SAMPLE_SERVER}",
@@ -93,7 +93,7 @@ class TestFullPipeline:
         runner = TestRunner()
         report = await runner.run(config)
 
-        assert report.mcpforge_version is not None
+        assert report.mcpsentinel_version is not None
         assert report.timestamp is not None
         assert report.transport == "stdio"
         assert report.summary.duration_seconds > 0

@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to MCPForge will be documented in this file.
+All notable changes to MCPSentinel will be documented in this file.
 
 This project follows [Semantic Versioning](https://semver.org/).
 
@@ -26,8 +26,8 @@ This project follows [Semantic Versioning](https://semver.org/).
 - **`--watch` / `-w`**: file watcher mode — re-runs tests on source changes
 - **`--watch-path`**: custom directory to watch for changes
 - **`--version` / `-V`**: show version and exit
-- **`mcpforge discover`**: list all tools on a server with parameter details
-- **`mcpforge init`**: generate a default `mcpforge.toml` config file
+- **`mcpsentinel discover`**: list all tools on a server with parameter details
+- **`mcpsentinel init`**: generate a default `mcpsentinel.toml` config file
 - **Tool filtering**: `--tools` and `--exclude` glob patterns
 - **Reproducible fuzz runs**: `--fuzz-seed` for deterministic test generation
 - **TOML configuration**: persistent settings for CI/CD pipelines

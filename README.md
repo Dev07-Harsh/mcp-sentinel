@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/logo.svg" alt="MCPForge" width="120" height="120" />
+  <img src="assets/logo.svg" alt="MCPSentinel" width="120" height="120" />
 </p>
 
-<h1 align="center">MCPForge</h1>
+<h1 align="center">MCPSentinel</h1>
 
 <p align="center">
   Zero-config testing for MCP servers.<br/>
@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://pypi.org/project/mcpforge"><img src="https://img.shields.io/pypi/v/mcpforge.svg" alt="PyPI" /></a>
+  <a href="https://pypi.org/project/mcp-sentinel"><img src="https://img.shields.io/pypi/v/mcp-sentinel.svg" alt="PyPI" /></a>
   <img src="https://img.shields.io/badge/python-3.10%2B-green.svg" alt="Python" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-orange.svg" alt="License" /></a>
 </p>
@@ -20,14 +20,14 @@
 ## Get Started
 
 ```bash
-pip install mcpforge
-mcpforge "python my_server.py"
+pip install mcp-sentinel
+mcpsentinel "python my_server.py"
 ```
 
-That's it. No config file. No test code to write. MCPForge connects to your server, discovers every tool, generates hundreds of test cases, and prints the results:
+That's it. No config file. No test code to write. MCPSentinel connects to your server, discovers every tool, generates hundreds of test cases, and prints the results:
 
 ```
-MCPForge v0.1.0
+MCPSentinel v0.1.0
 
   Server:     python my_server.py
   Transport:  stdio (auto-detected)
@@ -45,7 +45,7 @@ Results: 44 passed, 3 failed, 0 errors
 
 ## What It Tests
 
-MCPForge runs two test modes by default:
+MCPSentinel runs two test modes by default:
 
 **Schema validation** — sends valid inputs, omits required fields one at a time, tests enum boundaries, type mismatches.
 
@@ -57,46 +57,46 @@ MCPForge runs two test modes by default:
 
 ```bash
 # Test your server (zero config)
-mcpforge "python my_server.py"
+mcpsentinel "python my_server.py"
 
 # Schema tests only
-mcpforge "python server.py" -m schema
+mcpsentinel "python server.py" -m schema
 
 # HTML report
-mcpforge "python server.py" -f html
+mcpsentinel "python server.py" -f html
 
 # SSE server (transport auto-detected from URL)
-mcpforge "http://localhost:8001/sse"
+mcpsentinel "http://localhost:8001/sse"
 
 # Streamable HTTP
-mcpforge "http://localhost:8001/mcp"
+mcpsentinel "http://localhost:8001/mcp"
 
 # Test specific tools
-mcpforge "python server.py" --tools "search_*"
+mcpsentinel "python server.py" --tools "search_*"
 
 # Exclude admin tools
-mcpforge "python server.py" --exclude "admin_*"
+mcpsentinel "python server.py" --exclude "admin_*"
 
 # Reproducible fuzz run
-mcpforge "python server.py" --fuzz-seed 42
+mcpsentinel "python server.py" --fuzz-seed 42
 
 # Docker container
-mcpforge "docker exec -i my-container python -m my_mcp_server"
+mcpsentinel "docker exec -i my-container python -m my_mcp_server"
 
 # Re-run only previously failed tests
-mcpforge "python server.py" --retry-failed
+mcpsentinel "python server.py" --retry-failed
 
 # Watch mode — re-run on file changes
-mcpforge "python server.py" --watch
+mcpsentinel "python server.py" --watch
 
 # Multiple report formats
-mcpforge "python server.py" -f terminal -f json -f html -f junit
+mcpsentinel "python server.py" -f terminal -f json -f html -f junit
 
 # CI-friendly: quiet mode + JUnit output
-mcpforge "python server.py" -q -f junit -o ./test-results
+mcpsentinel "python server.py" -q -f junit -o ./test-results
 ```
 
-> `mcpforge run "..."` still works — `run` is the default subcommand and can be omitted.
+> `mcpsentinel run "..."` still works — `run` is the default subcommand and can be omitted.
 
 ---
 
@@ -104,10 +104,10 @@ mcpforge "python server.py" -q -f junit -o ./test-results
 
 ```bash
 # Discover tools on a server
-mcpforge discover "python my_server.py"
+mcpsentinel discover "python my_server.py"
 
 # Generate a config file (optional)
-mcpforge init
+mcpsentinel init
 ```
 
 ---
@@ -118,7 +118,7 @@ mcpforge init
 |--------|-------|---------|-------------|
 | `--transport` | `-t` | auto | Transport: `stdio`, `sse`, or `streamable-http` |
 | `--mode` | `-m` | `schema,fuzz` | Test modes: `schema`, `fuzz` |
-| `--config` | `-c` | — | Path to `mcpforge.toml` |
+| `--config` | `-c` | — | Path to `mcpsentinel.toml` |
 | `--format` | `-f` | `terminal` | Output: `terminal`, `json`, `html`, `junit` |
 | `--output-dir` | `-o` | `./reports` | Report output directory |
 | `--tools` | | — | Glob pattern to include tools |
@@ -137,13 +137,13 @@ mcpforge init
 
 ## Configuration (Optional)
 
-MCPForge works without any config. If you want persistent settings:
+MCPSentinel works without any config. If you want persistent settings:
 
 ```bash
-mcpforge init
+mcpsentinel init
 ```
 
-Creates `mcpforge.toml` — auto-discovered when present:
+Creates `mcpsentinel.toml` — auto-discovered when present:
 
 ```toml
 [server]
@@ -193,22 +193,22 @@ CLI flags always override config file values.
 ```yaml
 - name: Test MCP Server
   run: |
-    pip install mcpforge
-    mcpforge "python my_server.py" -q -f junit -o ./test-results
+    pip install mcp-sentinel
+    mcpsentinel "python my_server.py" -q -f junit -o ./test-results
 
 - name: Publish Test Results
   uses: dorny/test-reporter@v1
   if: always()
   with:
     name: MCP Server Tests
-    path: test-results/mcpforge-report-*.xml
+    path: test-results/mcpsentinel-report-*.xml
     reporter: java-junit
 ```
 
-Or use the [MCPForge GitHub Action](action.yml):
+Or use the [MCPSentinel GitHub Action](action.yml):
 
 ```yaml
-- uses: Dev07-Harsh/MCP-FORGE@main
+- uses: Dev07-Harsh/mcp-sentinel@main
   with:
     server-command: "python my_server.py"
 ```
@@ -256,7 +256,7 @@ Or use the [MCPForge GitHub Action](action.yml):
 ## Architecture
 
 ```
-src/mcpforge/
+src/mcpsentinel/
 ├── cli/              # Typer CLI (run, discover, init)
 ├── client/           # MCP protocol client (stdio, SSE, streamable-http)
 ├── config/           # TOML + CLI config loading
@@ -281,14 +281,14 @@ src/mcpforge/
 ## Installation
 
 ```bash
-pip install mcpforge
+pip install mcp-sentinel
 ```
 
 **From source:**
 
 ```bash
-git clone https://github.com/Dev07-Harsh/MCP-FORGE.git
-cd MCP-FORGE
+git clone https://github.com/Dev07-Harsh/mcp-sentinel.git
+cd mcp-sentinel
 pip install -e ".[dev]"
 ```
 
@@ -298,11 +298,11 @@ pip install -e ".[dev]"
 
 ## Contributing
 
-Contributions welcome. Open an issue or pull request on [GitHub](https://github.com/Dev07-Harsh/MCP-FORGE).
+Contributions welcome. Open an issue or pull request on [GitHub](https://github.com/Dev07-Harsh/mcp-sentinel).
 
 ```bash
-git clone https://github.com/Dev07-Harsh/MCP-FORGE.git
-cd MCP-FORGE
+git clone https://github.com/Dev07-Harsh/mcp-sentinel.git
+cd mcp-sentinel
 pip install -e ".[dev]"
 pytest tests/unit
 ```

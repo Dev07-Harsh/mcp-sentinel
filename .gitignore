@@ -29,7 +29,7 @@ htmlcov/
 
 # Reports (generated at runtime)
 reports/
-.mcpforge-failures
+.mcpsentinel-failures
 
 # Environment
 .env

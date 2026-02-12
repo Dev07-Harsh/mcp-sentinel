@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from mcpforge.discovery.models import ParamInfo, ToolInfo
-from mcpforge.generation.fuzz_gen import FuzzTestGenerator
-from mcpforge.generation.strategies import ValueGenerator
+from mcpsentinel.discovery.models import ParamInfo, ToolInfo
+from mcpsentinel.generation.fuzz_gen import FuzzTestGenerator
+from mcpsentinel.generation.strategies import ValueGenerator
 
 
 class TestSemanticValueGeneration:

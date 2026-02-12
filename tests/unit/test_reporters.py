@@ -7,12 +7,12 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from mcpforge.models.enums import TestMode, TestStatus
-from mcpforge.models.report import ModeSummary, Summary, TestReport, ToolReport
-from mcpforge.models.test_case import TestCase
-from mcpforge.models.test_result import TestResult, ToolCallLog
-from mcpforge.reporting.json_reporter import JsonReporter
-from mcpforge.reporting.junit_reporter import JunitReporter
+from mcpsentinel.models.enums import TestMode, TestStatus
+from mcpsentinel.models.report import ModeSummary, Summary, TestReport, ToolReport
+from mcpsentinel.models.test_case import TestCase
+from mcpsentinel.models.test_result import TestResult, ToolCallLog
+from mcpsentinel.reporting.json_reporter import JsonReporter
+from mcpsentinel.reporting.junit_reporter import JunitReporter
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -72,7 +72,7 @@ def sample_report() -> TestReport:
         duration_seconds=1.0,
     )
     return TestReport(
-        mcpforge_version="0.1.0",
+        mcpsentinel_version="0.1.0",
         timestamp="2025-01-01T00:00:00Z",
         server_info={"server_name": "test", "server_version": "1.0"},
         transport="stdio",
@@ -117,7 +117,7 @@ class TestJunitReporter:
 
         content = result_path.read_text()
         assert "testsuites" in content
-        assert 'name="MCPForge"' in content
+        assert 'name="MCPSentinel"' in content
 
     def test_xml_contains_test_cases(self, tmp_path: Path, sample_report: TestReport) -> None:
         reporter = JunitReporter()

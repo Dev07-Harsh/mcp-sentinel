@@ -5,10 +5,10 @@ from __future__ import annotations
 import pytest
 from pydantic import ValidationError
 
-from mcpforge.config.loader import load_config
-from mcpforge.config.models import ExecutionConfig, ReportingConfig, ServerConfig
-from mcpforge.errors import ConfigError
-from mcpforge.models.enums import TestMode, Transport
+from mcpsentinel.config.loader import load_config
+from mcpsentinel.config.models import ExecutionConfig, ReportingConfig, ServerConfig
+from mcpsentinel.errors import ConfigError
+from mcpsentinel.models.enums import TestMode, Transport
 
 
 class TestServerConfig:

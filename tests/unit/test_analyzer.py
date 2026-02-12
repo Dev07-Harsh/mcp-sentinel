@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from mcpforge.discovery.analyzer import _merge_into, _resolve_composed_schema
+from mcpsentinel.discovery.analyzer import _merge_into, _resolve_composed_schema
 
 
 class TestResolveComposedSchema:

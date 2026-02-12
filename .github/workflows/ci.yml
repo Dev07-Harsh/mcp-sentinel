@@ -60,4 +60,4 @@ jobs:
 
       - name: Type check with mypy
         run: |
-          mypy src/mcpforge/ --ignore-missing-imports
+          mypy src/mcpsentinel/ --ignore-missing-imports

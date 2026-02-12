@@ -1,7 +1,7 @@
 """Minimal FastMCP test server for integration testing.
 
 Provides simple tools with various input types for testing
-MCPForge's discovery, generation, and execution pipeline.
+MCPSentinel's discovery, generation, and execution pipeline.
 """
 
 from fastmcp import FastMCP

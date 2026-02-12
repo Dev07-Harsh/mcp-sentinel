@@ -1,5 +1,5 @@
-name: "MCPForge MCP Server Test"
-description: "Run MCPForge tests against your MCP server as a CI gate"
+name: "MCPSentinel MCP Server Test"
+description: "Run MCPSentinel tests against your MCP server as a CI gate"
 branding:
   icon: "shield"
   color: "blue"
@@ -29,7 +29,7 @@ inputs:
     required: false
     default: "3.12"
   config:
-    description: "Path to mcpforge.toml config file"
+    description: "Path to mcpsentinel.toml config file"
     required: false
     default: ""
 
@@ -41,11 +41,11 @@ runs:
       with:
         python-version: ${{ inputs.python-version }}
 
-    - name: Install MCPForge
+    - name: Install MCPSentinel
       shell: bash
-      run: pip install mcpforge
+      run: pip install mcp-sentinel
 
-    - name: Run MCPForge tests
+    - name: Run MCPSentinel tests
       shell: bash
       run: |
         ARGS="'${{ inputs.server-command }}'"
@@ -66,4 +66,4 @@ runs:
           ARGS="$ARGS --config ${{ inputs.config }}"
         fi
 
-        eval mcpforge $ARGS
+        eval mcpsentinel $ARGS

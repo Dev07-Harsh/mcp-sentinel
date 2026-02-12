@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from mcpforge.evaluation.fuzz_checker import FuzzChecker
-from mcpforge.evaluation.schema_checker import SchemaChecker
-from mcpforge.models.enums import TestMode
-from mcpforge.models.test_case import TestCase
-from mcpforge.models.test_result import TestResult, ToolCallLog
+from mcpsentinel.evaluation.fuzz_checker import FuzzChecker
+from mcpsentinel.evaluation.schema_checker import SchemaChecker
+from mcpsentinel.models.enums import TestMode
+from mcpsentinel.models.test_case import TestCase
+from mcpsentinel.models.test_result import TestResult, ToolCallLog
 
 
 def _make_schema_result(

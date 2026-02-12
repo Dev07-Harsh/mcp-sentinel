@@ -1,13 +1,13 @@
-"""Shared fixtures for MCPForge tests."""
+"""Shared fixtures for MCPSentinel tests."""
 
 from __future__ import annotations
 
 import pytest
 
-from mcpforge.discovery.models import ParamInfo, ToolInfo
-from mcpforge.models.enums import TestMode
-from mcpforge.models.test_case import TestCase
-from mcpforge.models.test_result import ToolCallLog
+from mcpsentinel.discovery.models import ParamInfo, ToolInfo
+from mcpsentinel.models.enums import TestMode
+from mcpsentinel.models.test_case import TestCase
+from mcpsentinel.models.test_result import ToolCallLog
 
 
 @pytest.fixture()

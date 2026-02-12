@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing / Caching
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Reports (generated at runtime)
+reports/
+.mcpforge-failures
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# uv
+uv.lock
+
+# Internal docs
+COMPETITIVE_ANALYSIS.md
+PLAN.md
+PLAN_ADDENDUM.md
+IMPLEMENTATION_PLAN.md
+
+# Tool artifacts
+.playwright-mcp/
+.claude/

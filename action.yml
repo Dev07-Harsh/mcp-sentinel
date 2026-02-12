@@ -1,0 +1,69 @@
+name: "MCPForge MCP Server Test"
+description: "Run MCPForge tests against your MCP server as a CI gate"
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  server-command:
+    description: "Command to start the MCP server"
+    required: true
+  transport:
+    description: "Transport type: stdio, sse, or streamable-http"
+    required: false
+    default: "stdio"
+  modes:
+    description: "Test modes to run (comma-separated): schema, fuzz"
+    required: false
+    default: "schema,fuzz"
+  timeout:
+    description: "Timeout per tool call in seconds"
+    required: false
+    default: "30"
+  output-format:
+    description: "Report formats (comma-separated): terminal, json, html, junit"
+    required: false
+    default: "terminal,junit"
+  python-version:
+    description: "Python version to use"
+    required: false
+    default: "3.12"
+  config:
+    description: "Path to mcpforge.toml config file"
+    required: false
+    default: ""
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Install MCPForge
+      shell: bash
+      run: pip install mcpforge
+
+    - name: Run MCPForge tests
+      shell: bash
+      run: |
+        ARGS="'${{ inputs.server-command }}'"
+        ARGS="$ARGS --transport ${{ inputs.transport }}"
+        ARGS="$ARGS --timeout ${{ inputs.timeout }}"
+
+        IFS=',' read -ra MODES <<< "${{ inputs.modes }}"
+        for mode in "${MODES[@]}"; do
+          ARGS="$ARGS --mode $(echo $mode | xargs)"
+        done
+
+        IFS=',' read -ra FORMATS <<< "${{ inputs.output-format }}"
+        for fmt in "${FORMATS[@]}"; do
+          ARGS="$ARGS --format $(echo $fmt | xargs)"
+        done
+
+        if [ -n "${{ inputs.config }}" ]; then
+          ARGS="$ARGS --config ${{ inputs.config }}"
+        fi
+
+        eval mcpforge $ARGS
